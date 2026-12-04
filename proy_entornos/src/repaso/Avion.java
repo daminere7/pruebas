@@ -1,6 +1,5 @@
 package repaso;
 
-
 import java.util.Arrays;
 import java.util.Scanner;
 
@@ -64,10 +63,10 @@ public class Avion {
 					lineaCarga = Arrays.copyOf(lineaCarga, lineaCarga.length + 1);
 					lineaCarga[lineaCarga.length - 1] = numeroActual;
 					System.out.println("Almacenado");
-				} else if (numeroActual!=0){
+				} else if (numeroActual != 0) {
 					System.out.println("Número no valido");
 				}
-			} while (!(numeroActual==0|| numeroActual == numeroMaximo));
+			} while (!(numeroActual == 0 || numeroActual == numeroMaximo));
 			avion[i] = lineaCarga;
 		}
 
@@ -87,15 +86,15 @@ public class Avion {
 	public static void ordenarArray(Object[] arrayOrdenar) {
 		for (int i = 0; i < arrayOrdenar.length - 1; i++) {
 			for (int j = i + 1; j < arrayOrdenar.length; j++) {
-				if ((int)arrayOrdenar[j] < (int)arrayOrdenar[i]) {
-                    Object a=arrayOrdenar[i];       
-                    arrayOrdenar[i]=arrayOrdenar[j];
-                    arrayOrdenar[j]=a;
+				if ((int) arrayOrdenar[j] < (int) arrayOrdenar[i]) {
+					Object a = arrayOrdenar[i];
+					arrayOrdenar[i] = arrayOrdenar[j];
+					arrayOrdenar[j] = a;
 				}
 			}
 		}
 	}
-	
+
 	public static Object[][] avionOrdenado(Object[][] avion) {
 		int numeroTotalPasajeros = 0;
 		int numeroTotalMercancia = 0;
@@ -122,14 +121,14 @@ public class Avion {
 		}
 		ordenarArray(arrayPasajeros);
 		ordenarArray(arrayMercancias);
-		Object[][] avionNuevo = {arrayPasajeros, arrayMercancias };
+		Object[][] avionNuevo = { arrayPasajeros, arrayMercancias };
 		return avionNuevo;
 	}
 
 	public static void main(String[] args) {
 		Object[][] avion = cargarAvion();
 		mostrarAvion(avion);
-		Object[][] avionOrdenado= avionOrdenado(avion);
+		Object[][] avionOrdenado = avionOrdenado(avion);
 		mostrarAvion(avionOrdenado);
 
 	}
